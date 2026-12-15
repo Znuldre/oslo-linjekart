@@ -78,7 +78,8 @@ export function useViewBox(full: ViewBox, wheelZoom = true) {
   const onPointerDown = useCallback(
     (e: RPointerEvent<SVGSVGElement>) => {
       if (e.button !== 0 && e.pointerType === "mouse") return;
-      (e.currentTarget as SVGSVGElement).setPointerCapture(e.pointerId);
+      // Pekeren fanges først når det faktisk dras (se onPointerMove). Fanges den her, havner klikket på
+      // SVG-en i stedet for stoppet, og stasjonskortet åpnes aldri med mus.
       pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const pts = [...pointers.current.values()];
       const mid = pts.length > 1 ? { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 } : pts[0];
@@ -100,7 +101,15 @@ export function useViewBox(full: ViewBox, wheelZoom = true) {
       const mid = pts.length > 1 ? { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 } : pts[0];
       const dx = mid.x - st.startMid.x;
       const dy = mid.y - st.startMid.y;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) st.moved = true;
+      if (!st.moved && (pts.length > 1 || Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+        st.moved = true;
+        try {
+          svgRef.current?.setPointerCapture(e.pointerId);
+        } catch {
+          // pekeren kan allerede være sluppet
+        }
+      }
+      if (!st.moved) return;
       let next: ViewBox = { ...st.startVb, x: st.startVb.x - dx * scale, y: st.startVb.y - dy * scale };
       if (pts.length > 1 && st.startDist > 0) {
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
