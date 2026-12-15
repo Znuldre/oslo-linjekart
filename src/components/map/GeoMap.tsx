@@ -76,7 +76,7 @@ export function GeoMap({ stations, activeLines, selected, onSelect, layout }: Ge
         paint: {
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 2.5, 14, 6],
           "circle-color": "#ffffff",
-          "circle-stroke-color": "#25103a",
+          "circle-stroke-color": "#10132f",
           "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 10, 1, 14, 2.2],
         },
       });
@@ -87,7 +87,7 @@ export function GeoMap({ stations, activeLines, selected, onSelect, layout }: Ge
         filter: ["==", ["get", "kind"], "station"],
         minzoom: 12.5,
         layout: { "text-field": ["get", "name"], "text-size": 12, "text-offset": [0, 1.1], "text-anchor": "top", "text-font": ["Open Sans Regular", "Arial Unicode MS Regular"] },
-        paint: { "text-color": "#25103a", "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
+        paint: { "text-color": "#313663", "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
       });
       m.addLayer({
         id: "selected",

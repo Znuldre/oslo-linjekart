@@ -17,20 +17,20 @@ export const LINE_COLOURS: Record<string, { colour: string; text: string }> = {
   "13": { colour: "#1B9CE8", text: "#FFFFFF" },
   "15": { colour: "#E9508D", text: "#FFFFFF" },
   "17": { colour: "#ED1B2F", text: "#FFFFFF" },
-  "18": { colour: "#F39A1E", text: "#25103A" },
+  "18": { colour: "#F39A1E", text: "#10132F" },
   "19": { colour: "#2FAA5B", text: "#FFFFFF" },
 };
 
 export const MODE_COLOURS: Record<Mode | TransferMode, string> = {
   metro: "#EC700C",
-  tram: "#28A2F8",
+  tram: "#0B91EF",
   bus: "#E60000",
-  rail: "#4D4D4D",
-  water: "#6C25B4",
-  coach: "#8B0000",
-  other: "#625371",
+  rail: "#003087",
+  water: "#682C88",
+  coach: "#75A300",
+  other: "#757575",
 };
 
 export function lineColour(publicCode: string, mode?: Mode) {
-  return LINE_COLOURS[publicCode] ?? { colour: mode ? MODE_COLOURS[mode] : "#625371", text: "#FFFFFF" };
+  return LINE_COLOURS[publicCode] ?? { colour: mode ? MODE_COLOURS[mode] : "#757575", text: "#FFFFFF" };
 }

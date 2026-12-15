@@ -1,65 +1,64 @@
 /* ==========================================================================
-   Ruter designtokens – basert på Ruters designsystem
-   Kilder: merkevarefarger, digitale UI-farger (ink/fill/tint), TID-typeskala
-   (Alfa–Lima, 4px baseline), 4px geometrisk spacing.
-   Alle tekst/bakgrunn-par er kontrastberegnet til WCAG 2.1 AA (≥ 4,5:1).
+   Designtokens fra ruter.no
+   Verdiene er hentet fra produksjonssiden ruter.no 6.11.2026 (samme uttrekk som
+   Ruter Bedrift CMS-prototypen: prototype/sider/assets/tokens.css). Kommentaren
+   bak hver verdi viser variabelnavnet på ruter.no. Variabelnavnene her er
+   prosjektets egne, så komponentene slipper å kjenne kilden.
    ========================================================================== */
 
 :root {
-  /* ---- Merkevare ---- */
-  --ruter-red: #e60000;
-  --ruter-blue-500: #313663;
-  --deep-blue: #25103a;
+  /* ---- Merkevare / nøytrale ---- */
+  --ruter-red: #e60000;      /* --color-transport-bus */
+  --ruter-blue-500: #313663; /* --color-ink-primary */
+  --deep-blue: #10132f;      /* --color-neutral-black: mørke flater (stasjonskortet) */
 
-  /* ---- Ink (tekst/ikoner) ---- */
-  --ink-primary: #25103a;   /* 15,9:1 på hvit */
-  --ink-secondary: #625371; /* 7,0:1 på hvit */
-  --ink-tertiary: #786b85;  /* 5,0:1 på hvit – kun hint/metadata */
+  /* ---- Ink ---- */
+  --ink-primary: #313663;    /* --color-ink-primary */
+  --ink-secondary: #272d60b3;/* --color-ink-secondary */
+  --ink-tertiary: #2a30668c; /* --color-ink-tertiary */
   --ink-inverse: #ffffff;
 
   /* ---- Flater ---- */
-  --bg-page: #ffffff;
-  --bg-soft: #faf9f8;       /* Beach */
-  --bg-fill: #f4f2f7;       /* avledet deep blue-fill */
-  --bg-fill-strong: #eae6f0;
-  --border: #ddd8e3;
-  --border-strong: #b5abc2;
+  --bg-page: #f4f2f1;        /* --color-background-primary */
+  --surface: #ffffff;        /* --color-background-secondary: kort, felt, paneler */
+  --bg-soft: #ffffff;
+  --bg-fill: #323da60f;      /* --color-fill-quaternary */
+  --bg-fill-strong: #3640991f; /* --color-fill-tertiary */
+  --border: #d8dae8;         /* --color-neutral-gray-2 */
+  --border-strong: #cdcfe0;  /* --color-neutral-gray-1 */
 
   /* ---- Interaksjon ---- */
-  --action: #313663;        /* lenker, interaktive elementer – 12,2:1 på hvit */
-  --action-hover: #25103a;
-  --focus-ring: #313663;
+  --action: #2951ff;         /* --color-tint-accent-foreground */
+  --action-hover: #4068ff;   /* --color-tint-accent-foreground-hover */
+  --focus-ring: #1290e2;     /* --color-other-focus */
 
   /* ---- Knapper ---- */
-  --btn-primary-bg: #25103a;
+  --btn-primary-bg: #313663;
   --btn-primary-ink: #ffffff;
-  --btn-primary-bg-hover: #3d2757;
-  --btn-secondary-ink: #25103a;
-  --btn-secondary-border: #25103a;
-  --btn-secondary-bg-hover: #f4f2f7;
+  --btn-primary-bg-hover: #484d7a; /* --color-ink-primary-hover */
+  --btn-secondary-ink: #313663;
+  --btn-secondary-border: #cdcfe0;
+  --btn-secondary-bg-hover: #323da60f;
 
   /* ---- Status (tint) ---- */
-  --error-ink: #d00000;     /* 5,7:1 på hvit */
-  --error-surface: #fce6e6; /* Flamingo */
-  --success-ink: #056a49;   /* 6,6:1 på hvit */
-  --success-surface: #dff4ea; /* Mint */
-  --warning-ink: #6b4e00;
-  --warning-surface: #fff4cd; /* Cream */
+  --error-ink: #bf0000;      /* --color-tint-red-primary */
+  --error-surface: #e932321f;
+  --success-ink: #21874a;    /* --color-tint-green-primary */
+  --success-surface: #07a85a1f;
+  --warning-ink: #313663;    /* gult er ikke lesbart som tekst: blekk på gul flate */
+  --warning-accent: #ffc700; /* --color-tint-yellow-primary */
+  --warning-surface: #ffc80533;
 
-  /* ---- Dekorflater (kampanje/illustrasjon) ---- */
-  --surface-lavender: #f1ebff;
-  --surface-sky: #e1f4ff;
-  --surface-mint: #dff4ea;
-  --surface-flamingo: #fce6e6;
-  --surface-cream: #fff4cd;
-  --surface-champagne: #ffefe2;
+  /* ---- Dekorflater ---- */
+  --surface-lavender: #323da60f;
+  --surface-sky: #55a9ff1f;  /* --color-tint-accent-secondary */
 
-  /* ---- Illustrasjonspalett ---- */
-  --ill-blue-800: #25103a;
-  --ill-coral: #fd4444;
-  --ill-candy: #e8a9a0;
-  --ill-lilac: #b7c1fc;
-  --ill-earth: #f9f6f0;
+  /* ---- Kart ---- */
+  --map-bg: #ffffff;
+  --map-ink: #10132f;
+  --map-node-fill: #ffffff;
+  --map-label: #313663;
+  --map-label-halo: #ffffffeb;
 
   /* ---- Typografi: TID-skalaen (px / line-height px) ---- */
   --fs-alfa: 0.875rem;    --lh-alfa: 1.25rem;   /* 14/20 */
@@ -91,115 +90,101 @@
   --space-3xl: 4rem;     /* 64 */
   --space-4xl: 6rem;     /* 96 */
 
-  /* ---- Form ---- */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  /* ---- Form (Tailwind-temaet på ruter.no) ---- */
+  --radius-sm: 4px;   /* --radius-sm */
+  --radius-md: 12px;  /* --radius-xl */
+  --radius-lg: 16px;  /* --radius-2xl */
   --radius-pill: 999px;
-  --shadow-card: 0 1px 3px rgba(37, 16, 58, 0.08), 0 4px 16px rgba(37, 16, 58, 0.06);
-  --shadow-raised: 0 4px 12px rgba(37, 16, 58, 0.12), 0 12px 32px rgba(37, 16, 58, 0.10);
+  --shadow-card: none; /* kort på ruter.no har ingen skygge */
+  --shadow-raised: 0 2px 20px 0 rgb(49 54 99 / 0.08); /* flytende flater */
 
-  --content-width: 72rem;   /* 1152px */
-  --content-narrow: 46rem;  /* 736px – leselinjer under 80 tegn */
+  --content-width: 80rem;   /* --container-7xl */
+  --content-narrow: 46rem;
 
   color-scheme: light;
 }
 
-/* ==========================================================================
-   Mørk modus. Aktiveres av data-theme="dark", eller av systempreferanse
-   når brukeren ikke har valgt selv (data-theme mangler/er "auto").
-   ========================================================================== */
-
+/* Mørk modus: data-theme="dark", eller systempreferanse når brukeren ikke har valgt selv. */
 [data-theme="dark"] {
-  --ink-primary: #f3f0f7;    /* 16,6:1 på bg-page */
-  --ink-secondary: #c6bdd3;  /* 10,3:1 */
-  --ink-tertiary: #9a8fab;   /* 6,1:1 */
-  --ink-inverse: #25103a;
-
-  --bg-page: #170e20;
-  --bg-soft: #1d1229;
-  --bg-fill: #281b3a;
-  --bg-fill-strong: #342547;
-  --border: #3f3053;
-  --border-strong: #5c4d70;
-
-  --action: #b7c1fc;         /* Lilac – 10,7:1 på bg-page */
-  --action-hover: #d3d9ff;
-  --focus-ring: #b7c1fc;
-
-  --btn-primary-bg: #f3f0f7;
-  --btn-primary-ink: #25103a;
-  --btn-primary-bg-hover: #ffffff;
-  --btn-secondary-ink: #f3f0f7;
-  --btn-secondary-border: #c6bdd3;
-  --btn-secondary-bg-hover: #281b3a;
-
-  --error-ink: #ff7a7a;
-  --error-surface: #3a2026;
-  --success-ink: #4cc993;
-  --success-surface: #14312a;
-  --warning-ink: #e8c56a;
-  --warning-surface: #3a3012;
-
-  --surface-lavender: #2b2347;
-  --surface-sky: #16283a;
-  --surface-mint: #14312a;
-  --surface-flamingo: #3a2026;
-  --surface-cream: #3a3012;
-  --surface-champagne: #3a2b1e;
-
-  --ill-earth: #281b3a;
-
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
-  --shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.4);
-
+  --ink-primary: #ffffff;
+  --ink-secondary: #f0f1ffad;
+  --ink-tertiary: #ebedff80;
+  --ink-inverse: #202126;
+  --deep-blue: #17181d;
+  --bg-page: #202126;
+  --surface: #2e2f36;
+  --bg-soft: #2e2f36;
+  --bg-fill: #e3e6ff12;
+  --bg-fill-strong: #e8eaff29;
+  --border: #50515a;
+  --border-strong: #6a6b75;
+  --action: #8ab1ff;
+  --action-hover: #a8c5ff;
+  --focus-ring: #1692e3;
+  --btn-primary-bg: #ffffff;
+  --btn-primary-ink: #202126;
+  --btn-primary-bg-hover: #e8e8e8;
+  --btn-secondary-ink: #ffffff;
+  --btn-secondary-border: #6a6b75;
+  --btn-secondary-bg-hover: #e3e6ff12;
+  --error-ink: #f57c7c;
+  --error-surface: #f57c7c29;
+  --success-ink: #66cca3;
+  --success-surface: #66cca329;
+  --warning-ink: #ebd17f;
+  --warning-accent: #ebd17f;
+  --warning-surface: #ebd17f29;
+  --surface-lavender: #e3e6ff12;
+  --surface-sky: #8ab1ff29;
+  --map-bg: #26272d;
+  --map-ink: #ffffff;
+  --map-node-fill: #202126;
+  --map-label: #ffffff;
+  --map-label-halo: #202126e6;
+  --shadow-card: none;
+  --shadow-raised: 0 2px 20px 0 rgb(0 0 0 / 0.45);
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    --ink-primary: #f3f0f7;
-    --ink-secondary: #c6bdd3;
-    --ink-tertiary: #9a8fab;
-    --ink-inverse: #25103a;
-
-    --bg-page: #170e20;
-    --bg-soft: #1d1229;
-    --bg-fill: #281b3a;
-    --bg-fill-strong: #342547;
-    --border: #3f3053;
-    --border-strong: #5c4d70;
-
-    --action: #b7c1fc;
-    --action-hover: #d3d9ff;
-    --focus-ring: #b7c1fc;
-
-    --btn-primary-bg: #f3f0f7;
-    --btn-primary-ink: #25103a;
-    --btn-primary-bg-hover: #ffffff;
-    --btn-secondary-ink: #f3f0f7;
-    --btn-secondary-border: #c6bdd3;
-    --btn-secondary-bg-hover: #281b3a;
-
-    --error-ink: #ff7a7a;
-    --error-surface: #3a2026;
-    --success-ink: #4cc993;
-    --success-surface: #14312a;
-    --warning-ink: #e8c56a;
-    --warning-surface: #3a3012;
-
-    --surface-lavender: #2b2347;
-    --surface-sky: #16283a;
-    --surface-mint: #14312a;
-    --surface-flamingo: #3a2026;
-    --surface-cream: #3a3012;
-    --surface-champagne: #3a2b1e;
-
-    --ill-earth: #281b3a;
-
-    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
-    --shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.4);
-
+    --ink-primary: #ffffff;
+    --ink-secondary: #f0f1ffad;
+    --ink-tertiary: #ebedff80;
+    --ink-inverse: #202126;
+    --deep-blue: #17181d;
+    --bg-page: #202126;
+    --surface: #2e2f36;
+    --bg-soft: #2e2f36;
+    --bg-fill: #e3e6ff12;
+    --bg-fill-strong: #e8eaff29;
+    --border: #50515a;
+    --border-strong: #6a6b75;
+    --action: #8ab1ff;
+    --action-hover: #a8c5ff;
+    --focus-ring: #1692e3;
+    --btn-primary-bg: #ffffff;
+    --btn-primary-ink: #202126;
+    --btn-primary-bg-hover: #e8e8e8;
+    --btn-secondary-ink: #ffffff;
+    --btn-secondary-border: #6a6b75;
+    --btn-secondary-bg-hover: #e3e6ff12;
+    --error-ink: #f57c7c;
+    --error-surface: #f57c7c29;
+    --success-ink: #66cca3;
+    --success-surface: #66cca329;
+    --warning-ink: #ebd17f;
+    --warning-accent: #ebd17f;
+    --warning-surface: #ebd17f29;
+    --surface-lavender: #e3e6ff12;
+    --surface-sky: #8ab1ff29;
+    --map-bg: #26272d;
+    --map-ink: #ffffff;
+    --map-node-fill: #202126;
+    --map-label: #ffffff;
+    --map-label-halo: #202126e6;
+    --shadow-card: none;
+    --shadow-raised: 0 2px 20px 0 rgb(0 0 0 / 0.45);
     color-scheme: dark;
   }
 }
