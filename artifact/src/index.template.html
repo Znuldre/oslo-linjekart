@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oslo linjekart</title>
+<meta name="claude:search" content="Interaktivt linjekart for T-banen og trikken i Oslo. Velg et stopp i kartet for å se linjer, avganger, bytter og severdigheter i gangavstand, og slå linjer av og på. Skjematisk kollektivkart i stil med et metrokart, med egne sider for hvert stopp og hver linje, på norsk og engelsk. Også kalt rutekart, T-banekart eller trikkekart.">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<claude-header class="top">
+  <a class="brand" href="#kart">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7" fill="var(--metro)"/><rect x="6" y="6" width="16" height="16" rx="4" fill="var(--tram)"/><path d="M9.5 10.5h9v2.2h-3.4V19h-2.2v-6.3H9.5Z" fill="#fff"/></svg>
+    <span><b>Oslo</b> linjekart</span>
+  </a>
+  <nav class="topnav" id="topnav">
+    <a href="#kart" data-nav="kart"></a>
+    <a href="#alle-stopp" data-nav="alle-stopp"></a>
+  </nav>
+  <div class="seg lang" id="lang" role="group">
+    <button type="button" data-lang="nb" lang="nb">NB</button>
+    <button type="button" data-lang="en" lang="en">EN</button>
+  </div>
+</claude-header>
+<main id="app" tabindex="-1"><p class="wrap loading" id="boot">Laster linjekartet …</p></main>
+<footer class="foot">
+  <div class="wrap">
+    <p id="foot-disclaimer"></p>
+    <p class="meta" id="foot-data"></p>
+  </div>
+</footer>
+<script>window.OL_BUILD = "__BUILD__";</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>
